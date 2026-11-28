@@ -13,6 +13,7 @@ br:
   close: <br>
   open: ''
   pipe: ''
+  cat: utils
 code: {}
 default:
   props:
@@ -20,12 +21,13 @@ default:
     ime: autocorrect
     size: 18
 desktop:
+  cat: layout
   key: Alt-D
   props:
     background: '#d3d'
   rank: 150
   type: div
-dictionary-link:
+dictionary:
   key: Alt-d
   param:
     string: $link$|$node$
@@ -49,15 +51,12 @@ external:
     underline: true
   type: anchor
 figcaption:
+  cat: figure
   props:
     background: '#fd9'
     left: 15
   type: line
 figure: block
-generic-anchor:
-  close: </a>
-  open: '<a '
-  pipe: '>'
 grey-box:
   type: div
   props:
@@ -155,7 +154,8 @@ img:
     background: '#9f9'
     left: 20
   type: line
-internal-link:
+  cat: figure
+internal:
   param:
     string: $link$|$node$
     category: internal
@@ -165,12 +165,15 @@ internal-link:
     underline: true
   type: anchor
 mobile:
+  cat: layout
   key: Alt-M
   props:
     background: '#dd3'
   rank: 150
   type: div
-no-breaks: span
+no-breaks:
+  type: span
+  cat: utils
 overline:
   keys: 
     'on': Alt-O
@@ -178,8 +181,11 @@ overline:
   props:
     strikeout: true
   type: span
-planes-arrow: span
+planes-arrow:
+  type: span
+  cat: list
 planes-arrows:
+  cat: list
   props:
     size: 90
     underline: true
@@ -190,7 +196,9 @@ planes-diagram:
   open: <div class="planes-diagram"><ol class="planes-diagram">
   start: <li>
   type: line
+  cat: list
 planes-label:
+  cat: list
   props:
     background: '#c69'
   type: span
@@ -217,10 +225,12 @@ symbol:
     size: 120
   type: span
 table: table
-tbody: block
-thead: block
-ul:
-  end: </li>
-  start: <li>
+tbody:
+  cat: table
   type: block
+thead:
+  cat: table
+  type: block
+ul:
+  type: ul
 universe: span
